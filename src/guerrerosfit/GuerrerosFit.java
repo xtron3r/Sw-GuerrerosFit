@@ -15,6 +15,8 @@ public class GuerrerosFit {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        
+        new Vista.HomeFit().setVisible(true);
     }
     
 }
