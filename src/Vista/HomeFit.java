@@ -4,6 +4,9 @@
  */
 package Vista;
 
+import Control.Registro;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author PC-EXEQ
@@ -67,33 +70,33 @@ public class HomeFit extends javax.swing.JFrame {
 
         lbl_copy.setText("@Copyright 2024");
 
-        lbl_dev.setText("Desarrollado por Xtron3r");
+        lbl_dev.setText("Desarrollado por Xtroner");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(101, Short.MAX_VALUE)
+                .addContainerGap(118, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(lbl_logo)
-                        .addGap(90, 90, 90))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(lbl_copy)
                             .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lbl_dev))
-                        .addGap(29, 29, 29))))
+                        .addGap(29, 29, 29))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(lbl_logo)
+                        .addGap(73, 73, 73))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34)
-                .addComponent(lbl_logo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbl_logo, javax.swing.GroupLayout.PREFERRED_SIZE, 259, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(162, 162, 162)
                 .addComponent(lbl_dev)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lbl_copy)
@@ -102,8 +105,12 @@ public class HomeFit extends javax.swing.JFrame {
 
         txt_usuario.setBackground(new java.awt.Color(0, 0, 0));
         txt_usuario.setForeground(new java.awt.Color(255, 255, 255));
-        txt_usuario.setText("Ingrese el usuario");
         txt_usuario.setBorder(null);
+        txt_usuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txt_usuarioActionPerformed(evt);
+            }
+        });
 
         lbl_usernamelogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IconsFit/candadoimg.png"))); // NOI18N
         lbl_usernamelogo.setText("jLabel2");
@@ -127,10 +134,15 @@ public class HomeFit extends javax.swing.JFrame {
 
         lbl_bienvenido.setFont(new java.awt.Font("Arial Black", 1, 36)); // NOI18N
         lbl_bienvenido.setForeground(new java.awt.Color(255, 255, 255));
-        lbl_bienvenido.setText("BIENVENIDO A GUERREROS FIT");
+        lbl_bienvenido.setText("BIENVENID@ A GUERREROS FIT");
 
         btn_iniciarsesion.setForeground(new java.awt.Color(51, 51, 51));
         btn_iniciarsesion.setText("Iniciar Sesión");
+        btn_iniciarsesion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_iniciarsesionActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout p_bgLayout = new javax.swing.GroupLayout(p_bg);
         p_bg.setLayout(p_bgLayout);
@@ -139,7 +151,7 @@ public class HomeFit extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, p_bgLayout.createSequentialGroup()
                 .addGroup(p_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, p_bgLayout.createSequentialGroup()
-                        .addContainerGap(118, Short.MAX_VALUE)
+                        .addContainerGap(121, Short.MAX_VALUE)
                         .addComponent(lbl_bienvenido)
                         .addGap(98, 98, 98))
                     .addGroup(p_bgLayout.createSequentialGroup()
@@ -213,6 +225,28 @@ public class HomeFit extends javax.swing.JFrame {
     private void txt_passActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_passActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txt_passActionPerformed
+
+    private void btn_iniciarsesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_iniciarsesionActionPerformed
+        // TODO add your handling code here:
+        String usuario, contrasenia , validarusu, validarcontra;
+        
+        Registro rg = new Registro();
+        
+        
+        usuario = txt_usuario.getText();
+        contrasenia = txt_pass.getText();
+        
+        if (usuario.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese un usuario", "ERROR", JOptionPane.WARNING_MESSAGE);
+        }
+        if (contrasenia.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese una contraseña", "ERROR", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btn_iniciarsesionActionPerformed
+
+    private void txt_usuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_usuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txt_usuarioActionPerformed
 
     /**
      * @param args the command line arguments
