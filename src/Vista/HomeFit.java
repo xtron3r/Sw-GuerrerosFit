@@ -5,6 +5,7 @@
 package Vista;
 
 import Control.Registro;
+import Modelo.Usuario;
 import javax.swing.JOptionPane;
 
 /**
@@ -18,9 +19,10 @@ public class HomeFit extends javax.swing.JFrame {
      */
     public HomeFit() {
         initComponents();
-        setSize(1366, 768); // Establece el tamaño de la ventana
-        setResizable(false); // Desactiva la opción de redimensionar
-        setUndecorated(true); // Elimina la barra superior con los botones
+        setSize(1366, 768); // Establece el tamaño de la ventana (ancho x alto)
+        setResizable(false); // Hace que el tamaño de la ventana sea fijo
+        setLocationRelativeTo(null); // Centra la ventana en la pantalla
+ 
     }
 
     /**
@@ -96,15 +98,15 @@ public class HomeFit extends javax.swing.JFrame {
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(lbl_logo, javax.swing.GroupLayout.PREFERRED_SIZE, 259, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(162, 162, 162)
+                .addGap(138, 138, 138)
                 .addComponent(lbl_dev)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lbl_copy)
-                .addGap(64, 64, 64))
+                .addGap(88, 88, 88))
         );
 
         txt_usuario.setBackground(new java.awt.Color(0, 0, 0));
-        txt_usuario.setForeground(new java.awt.Color(255, 255, 255));
+        txt_usuario.setForeground(new java.awt.Color(204, 204, 0));
         txt_usuario.setBorder(null);
         txt_usuario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -119,8 +121,7 @@ public class HomeFit extends javax.swing.JFrame {
         lbl_candadologo.setText("jLabel2");
 
         txt_pass.setBackground(new java.awt.Color(0, 0, 0));
-        txt_pass.setForeground(new java.awt.Color(255, 255, 255));
-        txt_pass.setText("FDFSDF");
+        txt_pass.setForeground(new java.awt.Color(204, 204, 0));
         txt_pass.setBorder(null);
         txt_pass.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -136,6 +137,7 @@ public class HomeFit extends javax.swing.JFrame {
         lbl_bienvenido.setForeground(new java.awt.Color(255, 255, 255));
         lbl_bienvenido.setText("BIENVENID@ A GUERREROS FIT");
 
+        btn_iniciarsesion.setBackground(new java.awt.Color(204, 204, 0));
         btn_iniciarsesion.setForeground(new java.awt.Color(51, 51, 51));
         btn_iniciarsesion.setText("Iniciar Sesión");
         btn_iniciarsesion.addActionListener(new java.awt.event.ActionListener() {
@@ -150,14 +152,10 @@ public class HomeFit extends javax.swing.JFrame {
             p_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, p_bgLayout.createSequentialGroup()
                 .addGroup(p_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, p_bgLayout.createSequentialGroup()
-                        .addContainerGap(121, Short.MAX_VALUE)
-                        .addComponent(lbl_bienvenido)
-                        .addGap(98, 98, 98))
                     .addGroup(p_bgLayout.createSequentialGroup()
+                        .addGap(237, 237, 237)
                         .addGroup(p_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(p_bgLayout.createSequentialGroup()
-                                .addGap(170, 170, 170)
                                 .addGroup(p_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(lbl_usernamelogo, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lbl_candadologo, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -166,23 +164,28 @@ public class HomeFit extends javax.swing.JFrame {
                                     .addComponent(s_usuario)
                                     .addComponent(txt_usuario)
                                     .addComponent(txt_pass)
-                                    .addComponent(s_pass, javax.swing.GroupLayout.DEFAULT_SIZE, 282, Short.MAX_VALUE)))
+                                    .addComponent(s_pass, javax.swing.GroupLayout.PREFERRED_SIZE, 282, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(p_bgLayout.createSequentialGroup()
-                                .addGap(170, 170, 170)
-                                .addComponent(btn_iniciarsesion, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(p_bgLayout.createSequentialGroup()
-                                .addGap(143, 143, 143)
-                                .addComponent(lbl_slogan, javax.swing.GroupLayout.PREFERRED_SIZE, 577, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addGap(96, 96, 96)
+                                .addComponent(btn_iniciarsesion, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, p_bgLayout.createSequentialGroup()
+                        .addGap(0, 121, Short.MAX_VALUE)
+                        .addComponent(lbl_bienvenido)
+                        .addGap(98, 98, 98))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, p_bgLayout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lbl_slogan, javax.swing.GroupLayout.PREFERRED_SIZE, 577, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(140, 140, 140)))
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         p_bgLayout.setVerticalGroup(
             p_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(p_bgLayout.createSequentialGroup()
-                .addGap(113, 113, 113)
+                .addGap(140, 140, 140)
                 .addComponent(lbl_bienvenido)
-                .addGap(124, 124, 124)
+                .addGap(104, 104, 104)
                 .addGroup(p_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txt_usuario, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbl_candadologo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -194,11 +197,11 @@ public class HomeFit extends javax.swing.JFrame {
                     .addComponent(lbl_usernamelogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(s_pass, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(56, 56, 56)
+                .addGap(18, 18, 18)
                 .addComponent(btn_iniciarsesion, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(130, 130, 130)
+                .addGap(68, 68, 68)
                 .addComponent(lbl_slogan)
-                .addGap(92, 92, 92))
+                .addGap(185, 185, 185))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -212,13 +215,12 @@ public class HomeFit extends javax.swing.JFrame {
             .addComponent(p_bg, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
-        setSize(new java.awt.Dimension(1382, 777));
+        pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        
         System.exit(0);
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -228,19 +230,32 @@ public class HomeFit extends javax.swing.JFrame {
 
     private void btn_iniciarsesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_iniciarsesionActionPerformed
         // TODO add your handling code here:
-        String usuario, contrasenia , validarusu, validarcontra;
+        String user, contrasenia , validarusu, validarcontra;
         
         Registro rg = new Registro();
         
-        
-        usuario = txt_usuario.getText();
+        user = txt_usuario.getText();
         contrasenia = txt_pass.getText();
         
-        if (usuario.isEmpty()){
+        Usuario usuario = rg.InicioSesion(user, contrasenia);
+            validarusu = usuario.getUsuario();
+            validarcontra = usuario.getContrasenia();
+        
+        if (user.isEmpty()){
             JOptionPane.showMessageDialog(this, "Ingrese un usuario", "ERROR", JOptionPane.WARNING_MESSAGE);
         }
         if (contrasenia.isEmpty()){
             JOptionPane.showMessageDialog(this, "Ingrese una contraseña", "ERROR", JOptionPane.WARNING_MESSAGE);
+        }
+        
+        if (!contrasenia.isEmpty() && !user.isEmpty()){
+            if (user.equals(validarusu) && contrasenia.equals(validarcontra)){
+                JOptionPane.showMessageDialog(this, "Sesion Iniciada ", "Informacion", JOptionPane.INFORMATION_MESSAGE);
+                new MenuAdmin().setVisible(true);
+                this.setVisible(false);
+            }else{
+                JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrecto", "ERROR", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }//GEN-LAST:event_btn_iniciarsesionActionPerformed
 

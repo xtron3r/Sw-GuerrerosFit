@@ -15,19 +15,24 @@ public class Usuario {
     private String correo;
     private String telefono;
     private Rol rol;
+    private String usuario; // Nombre de usuario
+    private String contrasenia; // Contraseña
 
     public Usuario() {
     }
 
-    public Usuario(int id, String nombre, String rut, String correo, String telefono, Rol rol) {
+    public Usuario(int id, String nombre, String rut, String correo, String telefono, Rol rol, String usuario, String contrasenia) {
         this.id = id;
         this.nombre = nombre;
         this.rut = rut;
         this.correo = correo;
         this.telefono = telefono;
         this.rol = rol;
+        this.usuario = usuario;
+        this.contrasenia = contrasenia;
     }
 
+    // Getters y Setters
     public int getId() {
         return id;
     }
@@ -76,5 +81,26 @@ public class Usuario {
         this.rol = rol;
     }
     
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
+    }
+
+    public String getUsuario() {
+        return usuario;
+    }
+    
+    public void setContrasenia(String contrasenia) {
+        this.contrasenia = contrasenia;
+    }
+
+    public String getContrasenia() {
+        return contrasenia;
+    }
+
+    @Override
+    public String toString() {
+        return "Usuario{" + "id=" + id + ", nombre=" + nombre + ", rut=" + rut + ", correo=" + correo + ", telefono=" + telefono + ", rol=" + rol + ", usuario=" + usuario + ", contrasenia=" + contrasenia + '}';
+    }
+
     
 }
